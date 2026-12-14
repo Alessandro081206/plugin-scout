@@ -3,12 +3,12 @@ description: 'New, good plugins from the last 7 days that match you, plus a few 
 argument-hint: '[issue]'
 ---
 
-Erstelle das **Plugin-Weekly**: neue, gute Claude-Code-Plugins der letzten 7 Tage. Nutze dafür den Skill `plugin-scout`.
+Erstelle das **Plugin-Weekly**: neue, gute Claude-Code-Plugins der letzten 7 Tage. Nutze dafür den Skill `plugin-lotse`.
 
 Argument: `$ARGUMENTS`
 
 ## 1. Vorbereiten
-- Lies das **Profil** (siehe Skill). Gibt es keins, mach ein allgemeines Weekly und schreib unten den Hinweis: "Tipp: Mach `/plugin-scout:start`, dann passt das Weekly zu dir."
+- Lies das **Profil** (siehe Skill). Gibt es keins, mach ein allgemeines Weekly und schreib unten den Hinweis: "Tipp: Mach `/plugin-lotse:start`, dann passt das Weekly zu dir."
 - Lies das **Gedächtnis** aus den bisherigen Weekly-Issues (siehe Skill): was schon gezeigt wurde, was 👍 und was 👎 bekommen hat. Lokal zusätzlich das Lern-Protokoll abgleichen (Skill 2b), in der Cloud stattdessen `## Gelernt` aus dem Profil.
 
 ## 2. Suchen
@@ -38,13 +38,13 @@ Text des Issues bzw. der Chat-Antwort, in der Sprache des Nutzers (siehe Skill; 
 👇 Jedes Plugin steht unten als eigener Kommentar. Reagier mit 👍 oder 👎, dann lerne ich, was dir gefällt.
 
 ---
-Gezielt suchen: `/plugin-scout:search <was du brauchst>` · Vor dem Installieren prüfen: `/plugin-scout:check <owner/repo>`
+Gezielt suchen: `/plugin-lotse:search <was du brauchst>` · Vor dem Installieren prüfen: `/plugin-lotse:check <owner/repo>`
 ```
 Dann jedes Plugin als **eigene Karte** (aus dem Skill), jeweils mit einer Überschrift-Zeile davor: `🏆 Top-Tipp der Woche`, `🎯 Für dich` oder `🔭 Über den Tellerrand`.
 
 ## 5. Ausgabe
 - **Ohne** `issue` im Argument: Alles im Chat zeigen (Einleitung + alle Karten untereinander). Den 👍/👎-Satz weglassen. Lokal die gezeigten Plugins im Lern-Protokoll eintragen (Skill 2b).
-- **Mit** `issue` im Argument: Als GitHub-Issue ins Daten-Repo `<WEEKLY_REPO>` posten (wie man es findet: siehe Skill). Gibt es keins, nicht posten, sondern im Chat zeigen und `/plugin-scout:setup-weekly` vorschlagen. **Nur über REST** (`gh issue create` und GraphQL gehen in der Cloud nicht):
+- **Mit** `issue` im Argument: Als GitHub-Issue ins Daten-Repo `<WEEKLY_REPO>` posten (wie man es findet: siehe Skill). Gibt es keins, nicht posten, sondern im Chat zeigen und `/plugin-lotse:setup-weekly` vorschlagen. **Nur über REST** (`gh issue create` und GraphQL gehen in der Cloud nicht):
   1. Einleitung in eine Datei schreiben (z. B. `weekly.md` im Scratchpad bzw. in `/tmp`).
   2. Issue anlegen:
      `gh api repos/<WEEKLY_REPO>/issues -f title="🧩 Plugin-Weekly – KW <KW>" -F body=@<datei> --jq .number`

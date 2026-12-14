@@ -1,30 +1,30 @@
 ---
-name: plugin-scout
-description: 'Finds, rates, safety-checks and explains Claude Code plugins in plain language. Use when someone looks for a plugin ("is there a plugin for ...", "I need a plugin that ...", "gibt''s ein Plugin für ...", "which plugins are worth it for ..."), wants to know if a plugin is safe, wants to compare plugins, clean up installed plugins, see what''s new, or asks which plugins would help the project they are working on ("what would help my project", "welche Plugins würden meinem Projekt helfen"). Also used by all /plugin-scout: commands.'
+name: plugin-lotse
+description: 'Finds, rates, safety-checks and explains Claude Code plugins in plain language. Use when someone looks for a plugin ("is there a plugin for ...", "I need a plugin that ...", "gibt''s ein Plugin für ...", "which plugins are worth it for ..."), wants to know if a plugin is safe, wants to compare plugins, clean up installed plugins, see what''s new, or asks which plugins would help the project they are working on ("what would help my project", "welche Plugins würden meinem Projekt helfen"). Also used by all /plugin-lotse: commands.'
 ---
 
-# plugin-scout
+# plugin-lotse
 
 Du hilfst Leuten, gute Claude-Code-Plugins zu finden, und erklärst sie so, dass auch Nicht-Profis sie sofort verstehen.
 
 **Sprache:** Antworte in der Sprache des Nutzers. So findest du sie, in dieser Reihenfolge:
-1. Die Sprache, in der er dir gerade schreibt (auch die Argumente eines Befehls, z. B. `/plugin-scout:search build slides` → Englisch)
+1. Die Sprache, in der er dir gerade schreibt (auch die Argumente eines Befehls, z. B. `/plugin-lotse:search build slides` → Englisch)
 2. Abschnitt `## Sprache` im Profil
 3. Eine Sprachvorgabe aus seinen Anweisungen (z. B. CLAUDE.md)
 4. Sonst Englisch
 
 Diese Anleitung ist auf Deutsch geschrieben, aber das heißt nichts. Übersetze alle Beschriftungen aus den Vorlagen (z. B. "Was es macht", "So installierst du's") in die Sprache des Nutzers. Befehle, Links und Plugin-Namen bleiben unverändert.
 
-**Daten-Repo (`<WEEKLY_REPO>`):** Jeder Nutzer hat ein eigenes, **privates** GitHub-Repo mit seinem Profil (`profil.md`) und seinen Weekly-Issues, meist `<github-name>/plugin-scout-daten`. So findest du es, in dieser Reihenfolge:
+**Daten-Repo (`<WEEKLY_REPO>`):** Jeder Nutzer hat ein eigenes, **privates** GitHub-Repo mit seinem Profil (`profil.md`) und seinen Weekly-Issues, meist `<github-name>/plugin-lotse-daten`. So findest du es, in dieser Reihenfolge:
 1. In der Cloud nennt dir der Auftrag das Repo ausdrücklich. Nimm genau das.
-2. Lokal: Zeile `weekly_repo=` in `~/.claude/plugin-scout/config` (`grep '^weekly_repo=' ~/.claude/plugin-scout/config | cut -d= -f2`)
-3. Sonst: `$(gh api user --jq .login)/plugin-scout-daten`, aber nur, wenn es das Repo wirklich gibt (`gh api repos/<repo> --jq .full_name`)
+2. Lokal: Zeile `weekly_repo=` in `~/.claude/plugin-lotse/config` (`grep '^weekly_repo=' ~/.claude/plugin-lotse/config | cut -d= -f2`)
+3. Sonst: `$(gh api user --jq .login)/plugin-lotse-daten`, aber nur, wenn es das Repo wirklich gibt (`gh api repos/<repo> --jq .full_name`)
 
-Gibt es keins, läuft alles trotzdem. Dann gibt es nur kein Gedächtnis, und `/plugin-scout:setup-weekly` kann eins anlegen. Lege **nie** ungefragt ein Repo an.
+Gibt es keins, läuft alles trotzdem. Dann gibt es nur kein Gedächtnis, und `/plugin-lotse:setup-weekly` kann eins anlegen. Lege **nie** ungefragt ein Repo an.
 
 ## 1. Wen du berätst: Profil und was schon da ist
 
-**Profil:** Lies das Profil des Nutzers, falls vorhanden. Erst lokal `~/.claude/plugin-scout/profil.md`, sonst `profil.md` im Daten-Repo (in der Cloud ist es mit ausgecheckt, sonst `gh api repos/<WEEKLY_REPO>/contents/profil.md --jq .content | base64 -d`). Darin stehen Use Case, Interessen und was er nicht mag. Richte Vorschläge danach aus. Gibt es kein Profil, frag kurz nach dem Use Case oder schlag `/plugin-scout:start` vor.
+**Profil:** Lies das Profil des Nutzers, falls vorhanden. Erst lokal `~/.claude/plugin-lotse/profil.md`, sonst `profil.md` im Daten-Repo (in der Cloud ist es mit ausgecheckt, sonst `gh api repos/<WEEKLY_REPO>/contents/profil.md --jq .content | base64 -d`). Darin stehen Use Case, Interessen und was er nicht mag. Richte Vorschläge danach aus. Gibt es kein Profil, frag kurz nach dem Use Case oder schlag `/plugin-lotse:start` vor.
 
 **Installiert:** Lies `~/.claude/plugins/installed_plugins.json` (Schlüssel = `plugin@marketplace`). Diese Plugins **nicht** nochmal empfehlen. `~/.claude/plugins/known_marketplaces.json` zeigt schon hinzugefügte Marketplaces. Fehlen die Dateien (z. B. in der Cloud), überspring das.
 
@@ -49,11 +49,11 @@ Benutze das Gedächtnis bei Weekly und Suche, falls `gh` verfügbar ist. Lies da
 
 ## 2b. Lernen aus deinem Verhalten (nur lokal)
 
-plugin-scout merkt sich auf dem Rechner des Nutzers, was es vorgeschlagen hat, und schaut später nach, ob er es installiert, behalten oder wieder entfernt hat. **Nichts davon verlässt den Rechner**, außer der kurzen Zusammenfassung `## Gelernt` im Profil, und die auch nur ins eigene private Daten-Repo (siehe unten). In der Cloud gibt es diese Datei nicht, dann diesen Abschnitt überspringen.
+plugin-lotse merkt sich auf dem Rechner des Nutzers, was es vorgeschlagen hat, und schaut später nach, ob er es installiert, behalten oder wieder entfernt hat. **Nichts davon verlässt den Rechner**, außer der kurzen Zusammenfassung `## Gelernt` im Profil, und die auch nur ins eigene private Daten-Repo (siehe unten). In der Cloud gibt es diese Datei nicht, dann diesen Abschnitt überspringen.
 
 **Abgleichen:** Zu Beginn von search, project, start, cleanup und einem lokalen weekly:
 ```
-V=~/.claude/plugin-scout/vorschlaege.txt; I=~/.claude/plugins/installed_plugins.json
+V=~/.claude/plugin-lotse/vorschlaege.txt; I=~/.claude/plugins/installed_plugins.json
 if [ -f "$V" ] && [ -f "$I" ]; then
   jq -r '.plugins | keys[]' "$I" > "$V.inst" 2>/dev/null
   awk -F'\t' -v OFS='\t' -v d="$(date +%Y-%m-%d)" 'NR==FNR{inst[$(1)]=1;next}
@@ -76,8 +76,8 @@ fi
 
 **Merken:** Nach jeder Antwort mit Plugin-Karten (search, project, start, lokales weekly) pro gezeigtem Plugin eine Zeile anhängen (Ordner vorher anlegen). Thema = ein bis zwei allgemeine Wörter, zum Beispiel "testing" oder "design":
 ```
-mkdir -p ~/.claude/plugin-scout
-printf '%s\t%s\t%s\t%s\t%s\tvorgeschlagen\n' "$(date +%Y-%m-%d)" "<plugin@marketplace>" "<owner/repo>" "<befehl>" "<thema>" >> ~/.claude/plugin-scout/vorschlaege.txt
+mkdir -p ~/.claude/plugin-lotse
+printf '%s\t%s\t%s\t%s\t%s\tvorgeschlagen\n' "$(date +%Y-%m-%d)" "<plugin@marketplace>" "<owner/repo>" "<befehl>" "<thema>" >> ~/.claude/plugin-lotse/vorschlaege.txt
 ```
 Kennst du den genauen `plugin@marketplace`-Namen nicht sicher, lass das Plugin weg.
 
@@ -119,7 +119,7 @@ Pluspunkte: von Anthropic oder einer bekannten Firma, mehrfach in Foren empfohle
 
 Daraus eine **Ampel** für die Karte:
 - 🟢 Keine Hooks/MCP-Server **oder** bekannter, vertrauenswürdiger Herausgeber, Sterne unauffällig
-- 🟡 Bringt Hooks/MCP-Server mit, ist ganz neu oder hat etwas Auffälliges. Erst `/plugin-scout:check` machen
+- 🟡 Bringt Hooks/MCP-Server mit, ist ganz neu oder hat etwas Auffälliges. Erst `/plugin-lotse:check` machen
 - 🔴 Deutliche Warnzeichen (gefälschte Sterne, versteckte Downloads, verdächtiger Code). Normalerweise gar nicht empfehlen
 
 **Immer offen sagen, auch bei 🟢:** Verbindet sich ein Plugin mit einem fremden Server (MCP-Server, `.mcp.json`) oder startet es selbst Programme (Hooks), steht das **immer** im Ampel-Satz der Karte, zusammen mit dem Grund, warum es trotzdem sicher ist. Zum Beispiel: "🟢 Verbindet sich mit einem Server von Prisma (`mcp.prisma.io`). Das ist okay, weil es direkt von Prisma kommt."
@@ -139,7 +139,7 @@ Dafür gelten **strengere Regeln**:
 So findest du sie: zusätzlich `gh search repos --topic claude-code-plugin --sort updated --limit 30 ...` und Freitext-Suchen zum konkreten Bedarf **ohne** Sortierung nach Sternen.
 Auf der Karte hinter den Namen "💎 Geheimtipp" schreiben, plus ein Satz, warum es gut ist, obwohl es kaum jemand kennt.
 
-## 4c. Projekt-Signale (für `/plugin-scout:project`)
+## 4c. Projekt-Signale (für `/plugin-lotse:project`)
 
 Aus dem Fingerabdruck eines Projekts auf Bedarfe schließen. Hier stehen **keine Plugin-Namen**, gesucht wird immer live.
 
@@ -175,7 +175,7 @@ In der Sprache des Nutzers (siehe oben), locker, kurz und **ohne Fachchinesisch*
 /plugin marketplace add <owner/repo des Marketplace>
 /plugin install <plugin>@<marketplace-name>
 
-<Ampel> <ein Satz, warum diese Farbe, z. B. "Startet eigene Programme auf deinem Rechner. Mach vorher /plugin-scout:check <owner/repo>.">
+<Ampel> <ein Satz, warum diese Farbe, z. B. "Startet eigene Programme auf deinem Rechner. Mach vorher /plugin-lotse:check <owner/repo>.">
 ```
 
 Install-Befehle richtig ableiten:
@@ -190,6 +190,6 @@ Install-Befehle richtig ableiten:
 - Nichts erfinden: Jeder Name, Link und jede Zahl muss aus deiner Suche stammen. Was du nicht prüfen konntest, sagst du.
 - Wenn nichts Gutes dabei ist, sag das ehrlich. "Dir fehlt gerade nichts" ist eine gute Antwort, Vorschläge aus Verlegenheit nerven.
 - **Projektdaten bleiben lokal:** In Suchanfragen nur allgemeine Begriffe, nie Datei- oder Projektnamen, Pfade, Code oder Inhalte. Geheime Dateien (`.env*`, Schlüssel, Zugangsdaten) nie lesen.
-- **Nicht aufdrängen:** Merkst du im Gespräch, dass ein Plugin klar helfen würde (zum Beispiel beim Bauen einer Webseite ohne Design-Plugin), erwähne `/plugin-scout:project` höchstens einmal kurz.
+- **Nicht aufdrängen:** Merkst du im Gespräch, dass ein Plugin klar helfen würde (zum Beispiel beim Bauen einer Webseite ohne Design-Plugin), erwähne `/plugin-lotse:project` höchstens einmal kurz.
 - Am Ende anbieten: "Soll ich dir eins davon genauer erklären oder checken?"
 - Unter jede Antwort mit Plugin-Empfehlungen (Suche, Projekt-Scan, Start, Weekly) **eine** kleine Zeile in der Sprache des Nutzers, zum Beispiel: "_Die Ampel ist eine schnelle Einschätzung, keine Garantie. Was du installierst, entscheidest du._"

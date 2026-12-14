@@ -4,4 +4,4 @@ runs: 1
 allowed_tools: [Skill, Read, Bash, WebFetch, WebSearch, Agent]
 ---
 
-/plugin-scout:weekly
+/plugin-lotse:weekly

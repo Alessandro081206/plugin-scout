@@ -2,16 +2,16 @@
 description: 'Getting-started guide: finds the most useful plugins for what you use Claude for'
 ---
 
-Starte den plugin-scout-Einstiegs-Guide. Nutze dafür den Skill `plugin-scout`. Sprich in der Sprache des Nutzers (siehe Skill), locker und freundlich, ohne Fachchinesisch.
+Starte den plugin-lotse-Einstiegs-Guide. Nutze dafür den Skill `plugin-lotse`. Sprich in der Sprache des Nutzers (siehe Skill), locker und freundlich, ohne Fachchinesisch.
 
 Gehe Schritt für Schritt vor:
 
-1. **Begrüßung** (max. 3 Sätze): Was plugin-scout kann: passende Plugins finden und einfach erklären, sie vorher auf Sicherheit prüfen, jeden Montag ein Weekly mit neuen Plugins, das mit der Zeit lernt, was dir gefällt.
+1. **Begrüßung** (max. 3 Sätze): Was plugin-lotse kann: passende Plugins finden und einfach erklären, sie vorher auf Sicherheit prüfen, jeden Montag ein Weekly mit neuen Plugins, das mit der Zeit lernt, was dir gefällt.
 
-2. **Use Case erfragen:** Frag, wofür der Nutzer Claude hauptsächlich nutzen will. Nutze dafür das AskUserQuestion-Tool, falls verfügbar (Mehrfachauswahl erlaubt), mit Beispielen wie: Programmieren / Apps bauen, Webseiten & Design, Uni & Lernen, Texte & Präsentationen, Recherche, Arbeit & Business. Freie Antwort ist erlaubt. Ohne Antwort nicht weitermachen. Gibt es schon ein Profil (`~/.claude/plugin-scout/profil.md`), zeig es kurz und frag, ob es noch stimmt.
+2. **Use Case erfragen:** Frag, wofür der Nutzer Claude hauptsächlich nutzen will. Nutze dafür das AskUserQuestion-Tool, falls verfügbar (Mehrfachauswahl erlaubt), mit Beispielen wie: Programmieren / Apps bauen, Webseiten & Design, Uni & Lernen, Texte & Präsentationen, Recherche, Arbeit & Business. Freie Antwort ist erlaubt. Ohne Antwort nicht weitermachen. Gibt es schon ein Profil (`~/.claude/plugin-lotse/profil.md`), zeig es kurz und frag, ob es noch stimmt.
 
 3. **Profil speichern**, damit Suche und Weekly zu dir passen:
-   - Schreibe `~/.claude/plugin-scout/profil.md` (Ordner vorher anlegen) in diesem Format:
+   - Schreibe `~/.claude/plugin-lotse/profil.md` (Ordner vorher anlegen) in diesem Format:
      ```
      # Profil
      ## Sprache
@@ -28,7 +28,7 @@ Gehe Schritt für Schritt vor:
    - Gibt es schon ein Daten-Repo (`<WEEKLY_REPO>`, wie man es findet: siehe Skill), lade das Profil dorthin hoch, damit das Weekly in der Cloud es kennt. Gibt es keins oder ist `gh` nicht eingeloggt: überspringen, **kein** Repo anlegen.
      ```
      R=repos/<WEEKLY_REPO>/contents/profil.md
-     C="$(base64 < ~/.claude/plugin-scout/profil.md | tr -d '\n')"
+     C="$(base64 < ~/.claude/plugin-lotse/profil.md | tr -d '\n')"
      SHA=$(gh api "$R" --jq .sha 2>/dev/null)
      if [ -n "$SHA" ]; then gh api -X PUT "$R" -f message="Profil aktualisiert" -f content="$C" -f sha="$SHA" --jq .content.path
      else gh api -X PUT "$R" -f message="Profil angelegt" -f content="$C" --jq .content.path; fi
@@ -50,7 +50,7 @@ Gehe Schritt für Schritt vor:
 6. **Abschluss:**
    - Die gezeigten Plugins im Lern-Protokoll eintragen und `## Gelernt` im Profil aktualisieren (Skill 2b), ohne es groß zu erwähnen.
    - "Sag mir einfach, welches ich dir genauer erklären oder checken soll."
-   - Kurze Übersicht der Befehle: `/plugin-scout:search <Wunsch>`, `/plugin-scout:project` (was deinem aktuellen Projekt helfen würde), `/plugin-scout:check <Plugin>`, `/plugin-scout:compare <A> <B>`, `/plugin-scout:cleanup`, `/plugin-scout:weekly`
-   - Gibt es noch kein Daten-Repo: in einem Satz anbieten: "Willst du jeden Montag automatisch ein Weekly mit neuen Plugins? Dann tipp `/plugin-scout:setup-weekly`."
+   - Kurze Übersicht der Befehle: `/plugin-lotse:search <Wunsch>`, `/plugin-lotse:project` (was deinem aktuellen Projekt helfen würde), `/plugin-lotse:check <Plugin>`, `/plugin-lotse:compare <A> <B>`, `/plugin-lotse:cleanup`, `/plugin-lotse:weekly`
+   - Gibt es noch kein Daten-Repo: in einem Satz anbieten: "Willst du jeden Montag automatisch ein Weekly mit neuen Plugins? Dann tipp `/plugin-lotse:setup-weekly`."
 
 Zusätzliche Wünsche des Nutzers (falls angegeben): $ARGUMENTS

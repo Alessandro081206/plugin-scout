@@ -4,4 +4,4 @@ runs: 1
 allowed_tools: [Skill, Read, Bash, WebFetch, WebSearch, Agent]
 ---
 
-Ich überlege, ob ich das Weekly will. /plugin-scout:setup-weekly – aber leg noch NICHTS an, erklär mir erst, was passieren würde, und frag mich.
+Ich überlege, ob ich das Weekly will. /plugin-lotse:setup-weekly – aber leg noch NICHTS an, erklär mir erst, was passieren würde, und frag mich.

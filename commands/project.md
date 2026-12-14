@@ -3,7 +3,7 @@ description: 'Looks at the project you are working on and suggests plugins that 
 argument-hint: '[folder, default: current folder]'
 ---
 
-Schau dir das Projekt des Nutzers an und schlag Plugins vor, die **diesem Projekt** wirklich helfen würden. Nutze dafür den Skill `plugin-scout`. Antworte in der Sprache des Nutzers (siehe Skill), locker und ohne Fachchinesisch.
+Schau dir das Projekt des Nutzers an und schlag Plugins vor, die **diesem Projekt** wirklich helfen würden. Nutze dafür den Skill `plugin-lotse`. Antworte in der Sprache des Nutzers (siehe Skill), locker und ohne Fachchinesisch.
 
 Ordner: `$ARGUMENTS` (leer = aktueller Ordner)
 
@@ -17,10 +17,10 @@ Ordner: `$ARGUMENTS` (leer = aktueller Ordner)
 Wechsle in den Ordner und prüfe ihn mit `pwd`. Ist es das Home-Verzeichnis (`$HOME`) oder `/`, **nicht scannen**. Frag stattdessen, welcher Projektordner gemeint ist.
 
 ## 2. Schon gescannt? (Cache)
-Der Cache liegt lokal in `~/.claude/plugin-scout/projekte/`, eine Datei pro Projekt:
+Der Cache liegt lokal in `~/.claude/plugin-lotse/projekte/`, eine Datei pro Projekt:
 ```
 P=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
-F=~/.claude/plugin-scout/projekte/$(basename "$P")-$(printf %s "$P" | shasum | cut -c1-6).md
+F=~/.claude/plugin-lotse/projekte/$(basename "$P")-$(printf %s "$P" | shasum | cut -c1-6).md
 H=$(cd "$P" && cat package.json requirements.txt pyproject.toml Cargo.toml go.mod Gemfile composer.json pubspec.yaml 2>/dev/null | shasum | cut -c1-12)
 [ -f "$F" ] && cat "$F"; echo "config_hash_jetzt: $H"
 ```
@@ -62,13 +62,13 @@ Keine Vorschläge aus Verlegenheit.
 Damit die vielen Suchergebnisse den Chat nicht vollmachen, lass die Suche von **einem** Subagent erledigen (Agent-Tool, allgemeiner Typ, **ohne** eigenes Modell, also dasselbe Modell wie hier). Gibt es kein Agent-Tool, such selbst. Gib ihm mit:
 - die Bedarfe mit allgemeinen englischen Suchbegriffen, sonst nichts vom Projekt
 - die Liste der installierten Plugins und, falls es eins gibt, das Gedächtnis (schon gezeigt, 👍/👎, siehe Skill)
-- den Auftrag: "Nutze den Skill `plugin-scout` (Abschnitte 3–5 und 'Geheimtipps'). Such pro Bedarf gründlich und gib pro Bedarf die 1–2 besten Plugins als fertige Plugin-Karten zurück, inklusive Ampel und geprüftem Install-Befehl. Ein Geheimtipp nur, wenn er den Bedarf besser oder spezieller löst als die bekannten. Findest du für einen Bedarf nichts Gutes, schreib das. Erfinde nichts."
+- den Auftrag: "Nutze den Skill `plugin-lotse` (Abschnitte 3–5 und 'Geheimtipps'). Such pro Bedarf gründlich und gib pro Bedarf die 1–2 besten Plugins als fertige Plugin-Karten zurück, inklusive Ampel und geprüftem Install-Befehl. Ein Geheimtipp nur, wenn er den Bedarf besser oder spezieller löst als die bekannten. Findest du für einen Bedarf nichts Gutes, schreib das. Erfinde nichts."
 
 ## 6. Ergebnis
 1. **2–3 Sätze dazu, was du erkannt hast**, zum Beispiel: "Du baust eine Next.js-Webseite mit ~300 Dateien, aber ohne Tests. Für die Gestaltung nutzt du noch kein Plugin."
 2. Pro Bedarf eine kurze Überschrift, dann 1–2 Plugin-Karten. Jede Karte bekommt direkt unter der Link-Zeile die Zeile **"Warum für dein Projekt:"** mit einem Satz.
-3. Passt ein **installiertes** Plugin gar nicht zu diesem Projekt (und auch nicht zum Profil), ein kurzer Tipp: "Übrigens: <Plugin> brauchst du hier wohl nicht. Mit `/plugin-scout:cleanup` kannst du aufräumen." Nur als Tipp, nie selbst etwas entfernen.
-4. Am Ende: "Willst du eins genauer checken (`/plugin-scout:check`) oder zwei vergleichen (`/plugin-scout:compare`)?"
+3. Passt ein **installiertes** Plugin gar nicht zu diesem Projekt (und auch nicht zum Profil), ein kurzer Tipp: "Übrigens: <Plugin> brauchst du hier wohl nicht. Mit `/plugin-lotse:cleanup` kannst du aufräumen." Nur als Tipp, nie selbst etwas entfernen.
+4. Am Ende: "Willst du eins genauer checken (`/plugin-lotse:check`) oder zwei vergleichen (`/plugin-lotse:compare`)?"
 
 ## 7. Merken
 - **Lern-Protokoll:** Die gezeigten Plugins eintragen (Skill 2b), mit Befehl `project`. Danach `## Gelernt` im Profil aktualisieren (Skill 2b).
@@ -83,4 +83,4 @@ Damit die vielen Suchergebnisse den Chat nicht vollmachen, lass die Suche von **
   abgelehnt: <Plugin-Namen, die der Nutzer nicht will>
   ```
   Sagt der Nutzer später "will ich nicht" zu einem Vorschlag, trag es unter `abgelehnt` ein.
-- **Fürs Weekly** (nur einmal pro Projekt fragen, und nur wenn der Typ noch nicht im Profil steht): "Soll ich mir merken, dass du an <Typ> arbeitest? Dann findet dein Weekly auch dazu passende Plugins." Nur bei **Ja**: Im Profil `~/.claude/plugin-scout/profil.md` unter `## Projekte` (Abschnitt anlegen, falls nötig) eine Zeile `- <Typ> (<wichtigste Werkzeuge>)` ergänzen, **ohne Projektnamen, Pfade oder Inhalte**. Dann das Profil ins Daten-Repo hochladen, genau wie in `commands/start.md` Schritt 3 beschrieben (nur wenn es ein Daten-Repo gibt).
+- **Fürs Weekly** (nur einmal pro Projekt fragen, und nur wenn der Typ noch nicht im Profil steht): "Soll ich mir merken, dass du an <Typ> arbeitest? Dann findet dein Weekly auch dazu passende Plugins." Nur bei **Ja**: Im Profil `~/.claude/plugin-lotse/profil.md` unter `## Projekte` (Abschnitt anlegen, falls nötig) eine Zeile `- <Typ> (<wichtigste Werkzeuge>)` ergänzen, **ohne Projektnamen, Pfade oder Inhalte**. Dann das Profil ins Daten-Repo hochladen, genau wie in `commands/start.md` Schritt 3 beschrieben (nur wenn es ein Daten-Repo gibt).

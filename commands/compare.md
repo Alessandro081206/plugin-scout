@@ -7,7 +7,7 @@ Vergleiche diese Plugins: **$ARGUMENTS**
 
 Steht nichts oder nur ein Plugin da, frag nach dem zweiten oder schlag passende Alternativen zum ersten vor. Namen ohne Repo: zuerst das richtige GitHub-Repo finden und sagen, welches du meinst.
 
-Nutze den Skill `plugin-scout` (Profil, Dateien lesen, Schnell-Check).
+Nutze den Skill `plugin-lotse` (Profil, Dateien lesen, Schnell-Check).
 
 ## Für jedes Plugin herausfinden
 - Was es kann (README, Befehle, Skills)

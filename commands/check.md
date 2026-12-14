@@ -7,7 +7,7 @@ Mach einen gründlichen **Sicherheits-Check** für dieses Plugin: **$ARGUMENTS**
 
 Steht da nur ein Name, finde zuerst das passende GitHub-Repo (Marketplace-Dateien, `gh search repos`) und sag, welches du prüfst. Steht nichts da, frag nach.
 
-Nutze den Skill `plugin-scout`. Lies die Dateien des Repos (siehe Skill, "Dateien eines Repos lesen"). Installiere **nichts** und führe **keinen Code** aus dem Repo aus, nur lesen.
+Nutze den Skill `plugin-lotse`. Lies die Dateien des Repos (siehe Skill, "Dateien eines Repos lesen"). Installiere **nichts** und führe **keinen Code** aus dem Repo aus, nur lesen.
 
 ## Was du prüfst
 

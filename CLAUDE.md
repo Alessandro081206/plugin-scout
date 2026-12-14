@@ -1,12 +1,12 @@
-# plugin-scout – Spickzettel für Claude
+# plugin-lotse – Spickzettel für Claude
 
 Claude-Code-Plugin, das andere Plugins findet, mit einer Ampel 🟢🟡🔴 prüft und für Nicht-Profis erklärt. Es besteht nur aus Markdown und JSON, Programmcode gibt es nicht.
 
 ## Wo was liegt
 - `.claude-plugin/plugin.json`, `marketplace.json`: Name und **Version** (in beiden Dateien gleich halten)
-- `skills/plugin-scout/SKILL.md`: das Herzstück. Suche, Bewertung und Ampel, Plugin-Karte, Lernen (2b), Geheimtipps (4b), Projekt-Signale (4c), Regeln. Alle Befehle verweisen darauf.
-- `skills/project-tip/SKILL.md`: kleiner Zähler, der nach dem 1. und ca. 6. Plan auf `/plugin-scout:project` hinweist
-- `commands/*.md`: ein Befehl pro Datei (`/plugin-scout:<name>`), die Anweisungen sind auf Deutsch
+- `skills/plugin-lotse/SKILL.md`: das Herzstück. Suche, Bewertung und Ampel, Plugin-Karte, Lernen (2b), Geheimtipps (4b), Projekt-Signale (4c), Regeln. Alle Befehle verweisen darauf.
+- `skills/project-tip/SKILL.md`: kleiner Zähler, der nach dem 1. und ca. 6. Plan auf `/plugin-lotse:project` hinweist
+- `commands/*.md`: ein Befehl pro Datei (`/plugin-lotse:<name>`), die Anweisungen sind auf Deutsch
 - `vorlagen/weekly-routine.md`: Vorlage für die Cloud-Routine des Weeklys (Platzhalter `<WEEKLY_REPO>`)
 - `evals/<fall>/`: Tests (`prompt.md` und `graders/criteria.md`)
 - `README.md` (Englisch, kommt zuerst), `README.de.md`, `PRIVACY.md`: bei neuen Funktionen alle drei anpassen
